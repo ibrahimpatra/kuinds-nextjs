@@ -83,7 +83,33 @@ export default function Footer() {
 
         <div className="border-t border-gray-800 pt-6 text-center text-sm text-gray-500">
           <p>© {new Date().getFullYear()} Kuwait India Driving School. All rights reserved.</p>
+        </div><div className="border-t border-gray-800 pt-6 text-center text-sm text-gray-500">
+          <p className="mb-3">
+            Need a similar website or digital solutions for your business?
+            Contact us for:
+          </p>
+
+          <p className="mb-3 text-gray-400">
+            Website Development | App Development | SEO Optimization |
+            Google Business Profile Setup & Optimization | Digital Marketing
+            | And Much More
+          </p>
+
+          <p className="mb-4">
+            Email us at{" "}
+            <a
+              href="mailto:sureshwork1991@gmail.com?subject=Inquiry%20About%20Website%20Development%20and%20Digital%20Services&body=Hello%2C%0A%0AI%20am%20interested%20in%20your%20digital%20services.%20Please%20share%20more%20details%20about%20the%20following%3A%0A%0A-%20Website%20Development%0A-%20App%20Development%0A-%20SEO%20Optimization%0A-%20Google%20Business%20Profile%20Setup%20and%20Optimization%0A-%20Digital%20Marketing%20and%20Other%20Services%0A%0APlease%20contact%20me%20to%20discuss%20my%20requirements%2C%20pricing%2C%20and%20timelines.%0A%0AThank%20you."
+              className="text-blue-400 hover:text-blue-300 underline underline-offset-4 transition-colors"
+            >
+              sureshwork1991@gmail.com
+            </a>
+          </p>
+
+          <p>
+            © {new Date().getFullYear()} All Rights Reserved.
+          </p>
         </div>
+
       </div>
     </footer>
   );
