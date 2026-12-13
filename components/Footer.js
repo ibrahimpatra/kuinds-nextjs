@@ -34,118 +34,7 @@ export default function Footer() {
   return (
     <footer className="bg-[#071426] text-gray-300">
 
-      {/* STACKAURA BRANDING */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
 
-        <div className="relative overflow-hidden rounded-xl border border-red-500/20 bg-gradient-to-br from-[#0c1c32] via-[#101d32] to-[#172338] p-5 sm:p-7">
-
-          {/* Background Decoration */}
-          <div className="absolute top-0 right-0 w-48 h-48 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="relative z-10">
-
-            {/* Brand Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
-
-              <div>
-                <p className="text-red-400 text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase mb-2">
-                  Website Design & Development Partner
-                </p>
-
-                <a
-                  href="https://stackaura.cc"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 group"
-                >
-                  <div className="w-9 h-9 rounded-lg bg-red-600 flex items-center justify-center">
-                    <Code2 className="w-5 h-5 text-white" />
-                  </div>
-
-                  <span className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-                    Stack<span className="text-red-500">Aura</span>
-                    <span className="text-red-500">.</span>
-                  </span>
-                </a>
-              </div>
-
-              <div className="sm:text-right">
-                <p className="text-gray-400 text-xs mb-1">
-                  Proudly developed by
-                </p>
-
-                <a
-                  href="https://stackaura.cc"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-white font-semibold text-sm hover:text-red-400 transition-colors"
-                >
-                  StackAura.cc
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-
-            </div>
-
-            {/* Description */}
-            <div className="max-w-2xl mb-5">
-              <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
-                Build Your Business Online.
-                <span className="text-red-500"> Grow Without Limits.</span>
-              </h3>
-
-              <p className="text-gray-400 text-xs sm:text-sm leading-relaxed">
-                We build modern digital experiences that help businesses
-                grow, attract customers, and stand out online.
-              </p>
-            </div>
-
-            {/* Services */}
-            <div className="flex flex-wrap gap-2 mb-6">
-              {[
-                'Website Development',
-                'App Development',
-                'SEO Optimization',
-                'SaaS Development',
-                'Funnels & Automation',
-                'Digital Marketing',
-              ].map((service) => (
-                <span
-                  key={service}
-                  className="px-2.5 py-1.5 rounded-md bg-white/5 border border-white/10 text-gray-300 text-[11px] sm:text-xs"
-                >
-                  {service}
-                </span>
-              ))}
-            </div>
-
-            {/* Buttons */}
-            <div className="flex flex-col sm:flex-row gap-2.5">
-
-              <a
-                href="https://stackaura.cc"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition-all"
-              >
-                <Globe className="w-4 h-4" />
-                Visit StackAura
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-
-              <a
-                href={stackAuraEmail}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-gray-600 hover:border-red-500 hover:bg-red-500/10 text-white text-sm font-semibold transition-all"
-              >
-                <Mail className="w-4 h-4" />
-                Contact Us
-              </a>
-
-            </div>
-
-          </div>
-        </div>
-      </div>
 
       {/* MAIN FOOTER */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -338,6 +227,118 @@ export default function Footer() {
 
         </div>
 
+      </div>
+      {/* STACKAURA BRANDING */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+
+        <div className="relative overflow-hidden rounded-xl border border-red-500/20 bg-gradient-to-br from-[#0c1c32] via-[#101d32] to-[#172338] p-5 sm:p-7">
+
+          {/* Background Decoration */}
+          <div className="absolute top-0 right-0 w-48 h-48 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
+
+          <div className="relative z-10">
+
+            {/* Brand Header */}
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+
+              <div>
+                <p className="text-red-400 text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase mb-2">
+                  Website Design & Development Partner
+                </p>
+
+                <a
+                  href="https://stackaura.cc"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 group"
+                >
+                  <div className="w-9 h-9 rounded-lg bg-red-600 flex items-center justify-center">
+                    <Code2 className="w-5 h-5 text-white" />
+                  </div>
+
+                  <span className="text-2xl sm:text-3xl font-black tracking-tight text-white">
+                    Stack<span className="text-red-500">Aura</span>
+                    <span className="text-red-500">.</span>
+                  </span>
+                </a>
+              </div>
+
+              <div className="sm:text-right">
+                <p className="text-gray-400 text-xs mb-1">
+                  Proudly developed by
+                </p>
+
+                <a
+                  href="https://stackaura.cc"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-white font-semibold text-sm hover:text-red-400 transition-colors"
+                >
+                  StackAura.cc
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+
+            </div>
+
+            {/* Description */}
+            <div className="max-w-2xl mb-5">
+              <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
+                Build Your Business Online.
+                <span className="text-red-500"> Grow Without Limits.</span>
+              </h3>
+
+              <p className="text-gray-400 text-xs sm:text-sm leading-relaxed">
+                We build modern digital experiences that help businesses
+                grow, attract customers, and stand out online.
+              </p>
+            </div>
+
+            {/* Services */}
+            <div className="flex flex-wrap gap-2 mb-6">
+              {[
+                'Website Development',
+                'App Development',
+                'SEO Optimization',
+                'SaaS Development',
+                'Funnels & Automation',
+                'Digital Marketing',
+              ].map((service) => (
+                <span
+                  key={service}
+                  className="px-2.5 py-1.5 rounded-md bg-white/5 border border-white/10 text-gray-300 text-[11px] sm:text-xs"
+                >
+                  {service}
+                </span>
+              ))}
+            </div>
+
+            {/* Buttons */}
+            <div className="flex flex-col sm:flex-row gap-2.5">
+
+              <a
+                href="https://stackaura.cc"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition-all"
+              >
+                <Globe className="w-4 h-4" />
+                Visit StackAura
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+
+              <a
+                href={stackAuraEmail}
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-gray-600 hover:border-red-500 hover:bg-red-500/10 text-white text-sm font-semibold transition-all"
+              >
+                <Mail className="w-4 h-4" />
+                Contact Us
+              </a>
+
+            </div>
+
+          </div>
+        </div>
       </div>
     </footer>
   );
