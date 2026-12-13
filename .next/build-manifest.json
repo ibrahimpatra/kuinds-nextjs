@@ -5,8 +5,8 @@
   "devFiles": [],
   "ampDevFiles": [],
   "lowPriorityFiles": [
-    "static/W1UNaqPP14s0CbucmwF3-/_buildManifest.js",
-    "static/W1UNaqPP14s0CbucmwF3-/_ssgManifest.js"
+    "static/45xW-1BA3LZJwSp_AhNID/_buildManifest.js",
+    "static/45xW-1BA3LZJwSp_AhNID/_ssgManifest.js"
   ],
   "rootMainFiles": [],
   "pages": {
@@ -16,7 +16,7 @@
       "static/chunks/main-4b423ec82b590a3f.js",
       "static/chunks/144-7d893e5a3288389e.js",
       "static/chunks/679-774cd33279b4a94b.js",
-      "static/chunks/900-e7c1dbb77d738013.js",
+      "static/chunks/900-0882a58adfc95920.js",
       "static/chunks/pages/index-8962171dea9b3406.js"
     ],
     "/_app": [
@@ -61,7 +61,7 @@
       "static/chunks/838-be7297c0e286efbb.js",
       "static/chunks/144-7d893e5a3288389e.js",
       "static/chunks/679-774cd33279b4a94b.js",
-      "static/chunks/900-e7c1dbb77d738013.js",
+      "static/chunks/900-0882a58adfc95920.js",
       "static/chunks/pages/blog-360ad46cb0b88293.js"
     ],
     "/blog/[slug]": [
@@ -73,7 +73,7 @@
       "static/chunks/838-be7297c0e286efbb.js",
       "static/chunks/144-7d893e5a3288389e.js",
       "static/chunks/679-774cd33279b4a94b.js",
-      "static/chunks/900-e7c1dbb77d738013.js",
+      "static/chunks/900-0882a58adfc95920.js",
       "static/chunks/pages/blog/[slug]-deb8b8d22a4cf838.js"
     ],
     "/login": [

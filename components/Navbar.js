@@ -1,6 +1,15 @@
-import { useState, useEffect } from 'react';
+
+import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/router';
-import { Menu, X, Phone } from 'lucide-react';
+import {
+  Menu,
+  X,
+  Phone,
+  MessageCircle,
+  ExternalLink,
+  Mail,
+  Code2,
+} from 'lucide-react';
 
 const navLinks = [
   { name: 'Home', href: '/' },
@@ -16,8 +25,20 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [logoClicks, setLogoClicks] = useState(0);
+  const [creditOpen, setCreditOpen] = useState(false);
 
+  const creditRef = useRef(null);
   const router = useRouter();
+
+  const emailLink =
+    'mailto:sureshwork1991@gmail.com' +
+    '?subject=Website%20Development%20Inquiry' +
+    '&body=Hello%20StackAura,%0D%0A%0D%0A' +
+    'I%20am%20interested%20in%20your%20digital%20services.%0D%0A%0D%0A' +
+    'Please%20share%20your%20services,%20pricing,%20and%20timelines.%0D%0A%0D%0A' +
+    'Thank%20you.';
+
+  const whatsappLink = 'https://wa.me/96566523937';
 
   // Detect scrolling
   useEffect(() => {
@@ -27,10 +48,32 @@ export default function Navbar() {
 
     onScroll();
 
-    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', onScroll, {
+      passive: true,
+    });
 
     return () => {
       window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+
+  // Close StackAura dropdown when clicking outside
+  useEffect(() => {
+    const handleOutsideClick = (e) => {
+      if (
+        creditRef.current &&
+        !creditRef.current.contains(e.target)
+      ) {
+        setCreditOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('touchstart', handleOutsideClick);
+
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('touchstart', handleOutsideClick);
     };
   }, []);
 
@@ -81,53 +124,91 @@ export default function Navbar() {
     }
   };
 
-  // Prefilled email inquiry
-  const emailLink =
-    'mailto:sureshwork1991@gmail.com' +
-    '?subject=Website%20Development%20Inquiry' +
-    '&body=Hello,%0D%0A%0D%0A' +
-    'I am interested in your digital services, including:%0D%0A' +
-    '- Website Development%0D%0A' +
-    '- App Development%0D%0A' +
-    '- SEO Optimization%0D%0A' +
-    '- Google Business Profile Setup and Optimization%0D%0A' +
-    '- Digital Marketing and More%0D%0A%0D%0A' +
-    'Please share more details about pricing and timelines.%0D%0A%0D%0A' +
-    'Thank you.';
-
   return (
     <>
-      {/* Top Announcement Bar: Hidden When Scrolling */}
+      {/* STACKAURA ANNOUNCEMENT BAR */}
       <div
-        aria-hidden={isScrolled}
-        className={`fixed top-0 left-0 right-0 z-[60] h-8 bg-gray-950 border-b border-yellow-500/30 flex items-center justify-center px-2 transition-transform duration-300 ${
-          isScrolled
-            ? '-translate-y-full pointer-events-none'
-            : 'translate-y-0'
-        }`}
+        ref={creditRef}
+        className="fixed top-0 left-0 right-0 z-[60] h-8 bg-[#071426] border-b border-red-500/30 flex items-center justify-center px-2"
       >
-        <a
-          href={emailLink}
-          tabIndex={isScrolled ? -1 : 0}
-          className="text-yellow-400 text-[10px] sm:text-sm font-medium text-center hover:text-yellow-300 transition-colors"
+        <button
+          type="button"
+          onClick={() => setCreditOpen((open) => !open)}
+          aria-expanded={creditOpen}
+          aria-label="Learn about StackAura"
+          className="flex items-center gap-1.5 text-[10px] sm:text-sm font-medium text-white hover:text-red-400 transition-colors"
         >
-          ✨ Need a similar website? Click here for Website Development,
-          App Development, SEO &amp; More!
-        </a>
+          <Code2 className="w-3.5 h-3.5 text-red-500" />
+          <span className="text-gray-300">Developed by</span>
+          <span className="font-bold text-red-500">
+            StackAura.cc
+          </span>
+        </button>
+
+        {/* STACKAURA DROPDOWN */}
+        {creditOpen && (
+          <div className="absolute top-full mt-2 right-3 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 w-64 bg-[#071426] border border-red-500/30 rounded-xl shadow-2xl p-4 z-[70]">
+
+            <div className="flex items-center gap-2 mb-2">
+              <div className="w-8 h-8 rounded-lg bg-red-600 flex items-center justify-center">
+                <Code2 className="w-4 h-4 text-white" />
+              </div>
+
+              <div>
+                <p className="text-white text-sm font-bold">
+                  StackAura
+                </p>
+                <p className="text-red-400 text-[10px]">
+                  Digital Growth Partner
+                </p>
+              </div>
+            </div>
+
+            <p className="text-gray-400 text-xs leading-relaxed mb-4">
+              Need a professional website, app, SEO or digital
+              solutions for your business?
+            </p>
+
+            <div className="space-y-2">
+
+              <a
+                href="https://stackaura.cc"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setCreditOpen(false)}
+                className="flex items-center justify-center gap-2 w-full bg-red-600 hover:bg-red-700 text-white text-sm font-semibold py-2.5 rounded-lg transition-colors"
+              >
+                <ExternalLink className="w-4 h-4" />
+                Visit StackAura.cc
+              </a>
+
+              <a
+                href={emailLink}
+                onClick={() => setCreditOpen(false)}
+                className="flex items-center justify-center gap-2 w-full bg-white/5 hover:bg-white/10 border border-white/10 text-white text-sm font-semibold py-2.5 rounded-lg transition-colors"
+              >
+                <Mail className="w-4 h-4" />
+                Contact Us
+              </a>
+
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* Main Navbar: Always Visible */}
+      {/* MAIN NAVBAR */}
       <nav
         className={`fixed left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? 'top-0 bg-white shadow-lg'
+            ? 'top-8 bg-white shadow-lg'
             : 'top-8 bg-transparent'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
           <div className="flex items-center justify-between h-16 gap-2">
 
-            {/* Logo */}
+            {/* LOGO */}
             <button
               onClick={() => setLogoClicks((c) => c + 1)}
               aria-label="Kuwait India Driving School logo"
@@ -148,8 +229,9 @@ export default function Navbar() {
               </span>
             </button>
 
-            {/* Desktop Navigation */}
+            {/* DESKTOP NAVIGATION */}
             <div className="hidden md:flex items-center space-x-1">
+
               {navLinks.map((link) => (
                 <a
                   key={link.name}
@@ -163,17 +245,18 @@ export default function Navbar() {
                 </a>
               ))}
 
-              {/* Desktop Call Button */}
+              {/* DESKTOP CALL BUTTON */}
               <a
                 href="tel:+96555998579"
-                className="ml-2 flex items-center space-x-1 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors"
+                className="ml-2 flex items-center gap-1 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors"
               >
                 <Phone className="w-4 h-4" />
                 <span>Call Us</span>
               </a>
+
             </div>
 
-            {/* Mobile Menu Button */}
+            {/* MOBILE MENU BUTTON */}
             <button
               onClick={() => setMenuOpen((open) => !open)}
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -188,13 +271,15 @@ export default function Navbar() {
                 <Menu className="w-6 h-6" />
               )}
             </button>
+
           </div>
         </div>
 
-        {/* Mobile Navigation Menu */}
+        {/* MOBILE NAVIGATION MENU */}
         {menuOpen && (
           <div className="md:hidden bg-white border-t shadow-lg">
             <div className="px-4 py-3 space-y-1">
+
               {navLinks.map((link) => (
                 <a
                   key={link.name}
@@ -206,31 +291,42 @@ export default function Navbar() {
                 </a>
               ))}
 
-              {/* Mobile Call Button */}
+              {/* MOBILE CALL BUTTON */}
               <a
                 href="tel:+96555998579"
-                className="relative flex items-center space-x-2 overflow-hidden bg-green-600 hover:bg-green-700 text-white px-3 py-3 rounded-lg font-semibold mt-2"
+                className="relative flex items-center justify-center gap-2 overflow-hidden bg-green-600 hover:bg-green-700 text-white px-3 py-3 rounded-lg font-semibold mt-3 transition-colors"
               >
                 <Phone className="w-4 h-4" />
-                <span>+965 55998579</span>
-
-                {/* Moving Yellow Line */}
+                <span>Call Us - +965 55998579</span>
                 <span className="mobile-phone-line" />
               </a>
 
-              {/* Mobile Email Contact */}
+              {/* MOBILE WHATSAPP BUTTON */}
+              <a
+                href={whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1DA851] text-white px-3 py-3 rounded-lg font-semibold mt-2 transition-colors"
+              >
+                <MessageCircle className="w-5 h-5" />
+                <span>WhatsApp Us</span>
+              </a>
+
+              {/* MOBILE EMAIL CONTACT */}
               <a
                 href={emailLink}
-                className="block px-3 py-3 mt-2 text-sm font-semibold text-yellow-700 hover:bg-yellow-50 rounded-lg transition-colors"
+                className="flex items-center justify-center gap-2 px-3 py-3 mt-2 text-sm font-semibold text-red-600 hover:bg-red-50 rounded-lg transition-colors"
               >
-                Need a similar website? Contact us
+                <Mail className="w-4 h-4" />
+                Need a Similar Website? Contact Us
               </a>
+
             </div>
           </div>
         )}
       </nav>
 
-      {/* Mobile Phone Animation */}
+      {/* MOBILE PHONE ANIMATION */}
       <style jsx global>{`
         .mobile-phone-line {
           position: absolute;
